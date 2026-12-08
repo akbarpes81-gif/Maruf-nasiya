@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MARUF NASIYA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --gold-1: #fde047;
+      --gold-2: #eab308;
+      --gold-3: #b45309;
+      --bg-dark: #09090b;
+      --card-dark: #131317;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f4f4f5;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 45%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .card-surface {
+      background: var(--card-dark);
+    }
+    .glass-panel {
+      background: rgba(15, 15, 18, 0.88);
+      backdrop-filter: blur(14px);
+    }
+    @keyframes pulseGold {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px rgba(234, 179, 8, 0.25);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 45px rgba(234, 179, 8, 0.5);
+      }
+    }
+    .logo-pulse {
+      animation: pulseGold 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#09090b] text-zinc-100 selection:bg-amber-400 selection:text-black">
+
+  <!-- 1. SPLASH EKRAN -->
+  <div id="splashScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#09090b] px-6 text-center">
+    <div class="w-24 h-24 rounded-3xl gold-gradient flex items-center justify-center text-black font-black text-3xl logo-pulse mb-5">
+      MN
+    </div>
+    <h1 class="text-2xl font-black tracking-wider gold-text">MARUF NASIYA</h1>
+    <p class="text-xs text-zinc-400 mt-1.5 tracking-wide">Tezkor va qulay nasiya platformasi</p>
+  </div>
+
+  <!-- 2. TELEFON RAQAM (+998 QAT'IY) -->
+  <div id="stepPhone" class="hidden min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div class="rounded-3xl card-surface border border-amber-400/25 p-6 space-y-5 shadow-2xl">
+      <div>
+        <span class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">1-bosqich • Kirish</span>
+        <h2 class="text-2xl font-extrabold text-white mt-1">Telefon raqamingiz</h2>
+        <p class="text-xs text-zinc-400 mt-1">Tasdiqlash kodi yuborish uchun +998 raqamingizni kiriting.</p>
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1.5">Mobil raqam</label>
+        <div class="flex items-center rounded-xl bg-black/65 border border-white/15 focus-within:border-amber-400 overflow-hidden">
+          <span class="px-3.5 py-3 text-sm font-bold text-amber-300 bg-white/5 border-r border-white/10 select-none">
+            +998
+          </span>
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="12" placeholder="90 123 45 67"
+                 class="w-full px-3.5 py-3 bg-transparent text-white text-sm tracking-wider focus:outline-none" />
+        </div>
+        <p id="phoneError" class="text-xs text-red-400 mt-1.5 hidden"></p>
+      </div>
+
+      <button onclick="sendOtp()" class="w-full py-3.5 rounded-xl gold-gradient text-black font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+        Kod olish →
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. SMS TASDIQLASH -->
+  <div id="stepOtp" class="hidden min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div class="rounded-3xl card-surface border border-amber-400/25 p-6 space-y-5 shadow-2xl">
+      <div>
+        <span class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">2-bosqich • SMS kod</span>
+        <h2 class="text-2xl font-extrabold text-white mt-1">Kodni tasdiqlang</h2>
+        <p id="otpPhoneHint" class="text-xs text-zinc-400 mt-1">+998 raqamiga kod yuborildi</p>
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1.5">Tasdiqlash kodi</label>
+        <input id="otpInput" type="tel" inputmode="numeric" maxlength="6" placeholder="123456"
+               class="w-full px-4 py-3 rounded-xl bg-black/65 border border-white/15 text-white text-center text-lg font-bold tracking-[0.35em] focus:outline-none focus:border-amber-400" />
+        <p id="otpError" class="text-xs text-red-400 mt-1.5 hidden"></p>
+      </div>
+
+      <div class="flex gap-2.5">
+        <button onclick="backToPhone()" class="px-4 py-3.5 rounded-xl bg-white/10 text-zinc-300 font-semibold text-xs">
+          Orqaga
+        </button>
+        <button onclick="verifyOtp()" class="flex-1 py-3.5 rounded-xl gold-gradient text-black font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+          Tasdiqlash →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PASPORT VA TUG'ILGAN SANA -->
+  <div id="stepPassport" class="hidden min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div class="rounded-3xl card-surface border border-amber-400/25 p-6 space-y-4 shadow-2xl">
+      <div>
+        <span class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">3-bosqich • Shaxsiy ma’lumot</span>
+        <h2 class="text-2xl font-extrabold text-white mt-1">Pasport ma’lumotlari</h2>
+        <p class="text-xs text-zinc-400 mt-1">Limit hisoblash uchun pasport seriya/raqami yoki JSHSHIR va tug‘ilgan sanani kiriting.</p>
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1.5">Pasport seriya va raqami / JSHSHIR</label>
+        <input id="passportInput" type="text" placeholder="AA 1234567 yoki 30101900010012"
+               class="w-full px-4 py-3 rounded-xl bg-black/65 border border-white/15 text-white text-sm uppercase focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div>
+        <label class="block text-xs text-zinc-400 mb-1.5">Tug‘ilgan sana</label>
+        <input id="dobInput" type="date"
+               class="w-full px-4 py-3 rounded-xl bg-black/65 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <p id="passportError" class="text-xs text-red-400 hidden"></p>
+
+      <button onclick="savePassportStep()" class="w-full py-3.5 rounded-xl gold-gradient text-black font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+        Face ID bosqichiga o‘tish →
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. FACE ID KAMERA -->
+  <div id="stepFace" class="hidden min-h-screen flex flex-col justify-center px-5 py-8 max-w-md mx-auto">
+    <div class="rounded-3xl card-surface border border-amber-400/25 p-6 space-y-5 text-center shadow-2xl">
+      <div>
+        <span class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">4-bosqich • Identifikatsiya</span>
+        <h2 class="text-xl font-extrabold text-white mt-1">Face ID tekshiruvi</h2>
+        <p class="text-xs text-zinc-400 mt-1">Yuzingizni kamera doirasiga to‘g‘rilang yoki tasdiqlash tugmasini bosing.</p>
+      </div>
+
+      <div class="relative w-52 h-52 mx-auto rounded-full overflow-hidden border-4 border-amber-400/60 bg-black flex items-center justify-center shadow-xl">
+        <video id="faceVideo" autoplay playsinline muted class="hidden w-full h-full object-cover scale-x-[-1]"></video>
+        <div id="faceFallback" class="px-4 text-center space-y-1.5">
+          <div class="text-3xl">🤳</div>
+          <p class="text-xs font-semibold text-amber-200">Kamera ko‘rinishi tayyor</p>
+          <p class="text-[11px] text-zinc-400">Ruxsat bo‘lmasa ham davom etishingiz mumkin</p>
+        </div>
+      </div>
+
+      <button onclick="completeFaceVerification()" class="w-full py-3.5 rounded-xl gold-gradient text-black font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+        Face ID tasdiqlandi • Asosiy oynaga kirish
+      </button>
+    </div>
+  </div>
+  <!-- 2-QISM: ASOSIY ILOVA (DASHBOARD, LIMIT OLISH VA PROFIL) -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col justify-between pb-24">
+    <!-- Yuqori Header -->
+    <header class="sticky top-0 z-30 glass-panel border-b border-amber-500/15 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center text-black font-black text-sm shadow">MN</div>
+        <div>
+          <div class="text-sm font-extrabold tracking-wide gold-text">MARUF NASIYA</div>
+          <div id="headerUserPhone" class="text-[11px] text-zinc-400">+998 -- --- -- --</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-400/25">
+          VIP • 0% Boshlang‘ich
+        </span>
+      </div>
+    </header>
+
+    <!-- Sahifalar konteyneri -->
+    <main class="px-4 pt-4 space-y-5 max-w-md w-full mx-auto">
+
+      <!-- TAB 1: ASOSIY (HOME) -->
+      <section id="tab-home" class="space-y-4">
+        <div class="relative overflow-hidden rounded-3xl p-5 border border-amber-400/35 shadow-2xl"
+             style="background: linear-gradient(135deg, #1b170e 0%, #0d0d0f 55%, #1f190c 100%);">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-amber-300/80 font-semibold">Tasdiqlangan nasiya limiti</p>
+              <h2 id="homeLimitAmount" class="text-3xl font-black text-white mt-1">0 so‘m</h2>
+              <p id="homeLimitStatus" class="text-xs text-zinc-400 mt-1">Limitni faollashtirish uchun 60 soniyalik tekshiruvdan o‘ting</p>
+            </div>
+            <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold text-lg">
+              ✦
+            </div>
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+            <div class="text-xs text-zinc-400">
+              Muddat: <span class="text-zinc-200 font-semibold">3 – 24 oy</span>
+            </div>
+            <button onclick="switchTab('limit')" class="px-4 py-2.5 rounded-xl gold-gradient text-black font-bold text-xs shadow-lg active:scale-95 transition">
+              Limit olish →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchTab('limit')" class="p-4 rounded-2xl card-surface border border-white/10 hover:border-amber-400/40 text-left transition">
+            <div class="text-lg mb-1">💳</div>
+            <div class="text-sm font-bold text-white">Karta ulash</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Skoring va limit aniqlash</div>
+          </button>
+          <button onclick="switchTab('catalog')" class="p-4 rounded-2xl card-surface border border-white/10 hover:border-amber-400/40 text-left transition">
+            <div class="text-lg mb-1">🛍️</div>
+            <div class="text-sm font-bold text-white">Katalog</div>
+            <div class="text-xs text-zinc-400 mt-0.5">Smartfon va maishiy texnika</div>
+          </button>
+        </div>
+
+        <div class="rounded-2xl card-surface border border-white/10 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white">Faol shartnomalar</h3>
+            <span class="text-xs text-zinc-500">0 ta</span>
+          </div>
+          <div id="contractsEmptyState" class="text-center py-6 px-3 rounded-xl bg-black/40 border border-dashed border-white/10">
+            <p class="text-sm font-semibold text-zinc-300">Hozircha shartnomalar yo‘q</p>
+            <p class="text-xs text-zinc-500 mt-1">Limitni tasdiqlab, katalogdan istalgan mahsulotni nasiyaga rasmiylashtiring.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KATALOG -->
+      <section id="tab-catalog" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Nasiya katalogi</h2>
+            <p class="text-xs text-zinc-400">Hamkor do‘konlarning ommabop takliflari</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25">12 oygacha</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-4 rounded-2xl card-surface border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-white">Samsung Galaxy A17</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Oyiga ~245 000 so‘mdan</div>
+            </div>
+            <button onclick="selectCatalogItem('Samsung Galaxy A17')" class="px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs">
+              Rasmiylashtirish
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl card-surface border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-white">iPhone 15 Pro</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Oyiga ~1 150 000 so‘mdan</div>
+            </div>
+            <button onclick="selectCatalogItem('iPhone 15 Pro')" class="px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs">
+              Rasmiylashtirish
+            </button>
+          </div>
+
+          <div class="p-4 rounded-2xl card-surface border border-white/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-sm font-bold text-white">Artel Iceberg Konditsioner</div>
+              <div class="text-xs text-zinc-400 mt-0.5">Oyiga ~410 000 so‘mdan</div>
+            </div>
+            <button onclick="selectCatalogItem('Artel Iceberg Konditsioner')" class="px-3.5 py-2 rounded-xl gold-gradient text-black font-bold text-xs">
+              Rasmiylashtirish
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: LIMIT OLISH -->
+      <section id="tab-limit" class="hidden space-y-4">
+        <div id="limitFormCard" class="rounded-3xl card-surface border border-amber-400/25 p-5 space-y-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Skoring va limit</span>
+            <h2 class="text-xl font-extrabold text-white mt-0.5">Limit olish</h2>
+            <p class="text-xs text-zinc-400 mt-1">Bank kartasi ma’lumotlarini kiriting va 60 soniyalik avtomatik tekshiruvni boshlang.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1.5">Karta raqami (16 ta raqam)</label>
+            <input id="cardNumberInput" type="text" inputmode="numeric" maxlength="19" placeholder="8600 0000 0000 0000"
+                   oninput="formatCardNumber(this)"
+                   class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm tracking-wider focus:outline-none focus:border-amber-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5">Amal qilish (OO/YY)</label>
+              <input id="cardExpiryInput" type="text" inputmode="numeric" maxlength="5" placeholder="08/29"
+                     oninput="formatExpiry(this)"
+                     class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-xs text-zinc-400 mb-1.5">Karta egasi / Izoh</label>
+              <input id="cardHolderInput" type="text" placeholder="Masalan: Uzcard / Humo"
+                     class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <p id="limitError" class="text-xs text-red-400 hidden"></p>
+
+          <button onclick="startLimitVerification()" class="w-full py-3.5 rounded-xl gold-gradient text-black font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+            Tekshiruvni boshlash (60 soniya)
+          </button>
+        </div>
+
+        <div id="limitProcessingCard" class="hidden rounded-3xl card-surface border border-amber-400/35 p-6 text-center space-y-4">
+          <div class="w-20 h-20 mx-auto rounded-full border-4 border-amber-400/25 border-t-amber-400 flex items-center justify-center animate-spin">
+            <span id="limitTimerText" class="text-base font-black text-amber-300" style="animation: none;">60s</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold text-white">Limit hisoblanmoqda...</h3>
+            <p id="limitStepLabel" class="text-xs text-zinc-400 mt-1">Karta va shaxsiy ma’lumotlar tahlil qilinmoqda</p>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="limitProgressBar" class="h-full gold-gradient transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <div class="text-xs text-amber-300/90 font-semibold">
+            Qolgan vaqt: <span id="limitSecondsCount">60</span> soniya
+          </div>
+        </div>
+
+        <div id="limitApprovedCard" class="hidden rounded-3xl p-6 text-center space-y-4 border border-amber-300/50 shadow-2xl"
+             style="background: linear-gradient(145deg, #241d0c 0%, #101013 60%, #241d0c 100%);">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
+            ✓ Tabriklaymiz! Limit tasdiqlandi
+          </div>
+          <div>
+            <p class="text-xs text-zinc-400 uppercase tracking-wider">Sizning maksimal nasiya limitingiz</p>
+            <div class="text-3xl font-black gold-text mt-1">20 000 000 so‘m</div>
+          </div>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Limit hisobingizga biriktirildi. Endi Asosiy sahifa yoki Katalog orqali xaridni boshlashingiz mumkin.
+          </p>
+          <div class="flex gap-2.5 pt-1">
+            <button onclick="switchTab('home')" class="flex-1 py-3 rounded-xl gold-gradient text-black font-bold text-xs">
+              Asosiy sahifaga
+            </button>
+            <button onclick="resetLimitForm()" class="px-4 py-3 rounded-xl bg-white/10 text-white font-semibold text-xs">
+              Qayta
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROFIL -->
+      <section id="tab-profile" class="hidden space-y-4">
+        <div class="rounded-3xl card-surface border border-white/10 p-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl gold-gradient flex items-center justify-center text-black font-black text-lg">MN</div>
+            <div>
+              <h2 class="text-base font-extrabold text-white">Foydalanuvchi profili</h2>
+              <p id="profilePhone" class="text-xs text-zinc-400">+998 -- --- -- --</p>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-white/10 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Pasport / JSHSHIR:</span>
+              <span id="profilePassport" class="text-zinc-200 font-semibold">Kiritilmagan</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Tug‘ilgan sana:</span>
+              <span id="profileDob" class="text-zinc-200 font-semibold">—</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-zinc-400">Face ID holati:</span>
+              <span id="profileFaceStatus" class="text-amber-300 font-semibold">Kutilmoqda</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pastki 4 ta tab navigatsiya -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 glass-panel border-t border-white/10">
+      <div class="max-w-md mx-auto grid grid-cols-4 py-2 px-2 text-center">
+        <button id="nav-home" onclick="switchTab('home')" class="py-1.5 rounded-xl text-amber-300 font-bold text-xs flex flex-col items-center gap-0.5">
+          <span>🏠</span>
+          <span>Asosiy</span>
+        </button>
+        <button id="nav-catalog" onclick="switchTab('catalog')" class="py-1.5 rounded-xl text-zinc-400 font-medium text-xs flex flex-col items-center gap-0.5">
+          <span>🛒</span>
+          <span>Katalog</span>
+        </button>
+        <button id="nav-limit" onclick="switchTab('limit')" class="py-1.5 rounded-xl text-zinc-400 font-medium text-xs flex flex-col items-center gap-0.5">
+          <span>💎</span>
+          <span>Limit</span>
+        </button>
+        <button id="nav-profile" onclick="switchTab('profile')" class="py-1.5 rounded-xl text-zinc-400 font-medium text-xs flex flex-col items-center gap-0.5">
+          <span>👤</span>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toastBox" class="hidden fixed top-5 inset-x-4 z-50 max-w-md mx-auto px-4 py-3 rounded-2xl bg-zinc-900 border border-amber-400/40 text-amber-200 text-xs font-semibold shadow-2xl text-center"></div>
+  <canvas id="fireworksCanvas" class="hidden fixed inset-0 z-50 pointer-events-none"></canvas>
+
+  <script>
+    const appState = {
+      phone: '',
+      passport: '',
+      dob: '',
+      faceVerified: false,
+      approvedLimit: 0,
+      limitInterval: null
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        splash.style.opacity = '0';
+        splash.style.transition = 'opacity 0.4s ease';
+        setTimeout(() => {
+          splash.classList.add('hidden');
+          document.getElementById('stepPhone').classList.remove('hidden');
+        }, 400);
+      }, 1500);
+    });
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 2800);
+    }
+
+    function sendOtp() {
+      const raw = document.getElementById('phoneInput').value.replace(/\D/g, '');
+      const err = document.getElementById('phoneError');
+      if (raw.length !== 9) {
+        err.textContent = 'Iltimos, 9 xonali telefon raqamini to‘liq kiriting.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      appState.phone = '+998 ' + raw.slice(0, 2) + ' ' + raw.slice(2, 5) + ' ' + raw.slice(5, 7) + ' ' + raw.slice(7, 9);
+      document.getElementById('otpPhoneHint').textContent = appState.phone + ' raqamiga kod yuborildi (test uchun istalgan 6 raqam)';
+      document.getElementById('stepPhone').classList.add('hidden');
+      document.getElementById('stepOtp').classList.remove('hidden');
+    }
+
+    function backToPhone() {
+      document.getElementById('stepOtp').classList.add('hidden');
+      document.getElementById('stepPhone').classList.remove('hidden');
+    }
+
+    function verifyOtp() {
+      const code = document.getElementById('otpInput').value.replace(/\D/g, '');
+      const err = document.getElementById('otpError');
+      if (code.length < 4) {
+        err.textContent = 'Tasdiqlash kodini kiriting.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      document.getElementById('stepOtp').classList.add('hidden');
+      document.getElementById('stepPassport').classList.remove('hidden');
+    }
+
+    function savePassportStep() {
+      const passport = document.getElementById('passportInput').value.trim();
+      const dob = document.getElementById('dobInput').value;
+      const err = document.getElementById('passportError');
+      if (!passport || !dob) {
+        err.textContent = 'Pasport seriya/raqam yoki JSHSHIR va tug‘ilgan sanani kiriting.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+      appState.passport = passport;
+      appState.dob = dob;
+      document.getElementById('stepPassport').classList.add('hidden');
+      document.getElementById('stepFace').classList.remove('hidden');
+      startFaceCamera();
+    }
+
+    async function startFaceCamera() {
+      const video = document.getElementById('faceVideo');
+      const fallback = document.getElementById('faceFallback');
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user' },
+            audio: false
+          });
+          video.srcObject = stream;
+          video.classList.remove('hidden');
+          fallback.classList.add('hidden');
+        } else {
+          video.classList.add('hidden');
+          fallback.classList.remove('hidden');
+        }
+      } catch (e) {
+        video.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    function stopFaceCamera() {
+      const video = document.getElementById('faceVideo');
+      if (video && video.srcObject) {
+        video.srcObject.getTracks().forEach(track => track.stop());
+        video.srcObject = null;
+      }
+    }
+
+    function completeFaceVerification() {
+      stopFaceCamera();
+      appState.faceVerified = true;
+      document.getElementById('stepFace').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+
+      document.getElementById('headerUserPhone').textContent = appState.phone;
+      document.getElementById('profilePhone').textContent = appState.phone;
+      document.getElementById('profilePassport').textContent = appState.passport;
+      document.getElementById('profileDob').textContent = appState.dob;
+      document.getElementById('profileFaceStatus').textContent = 'Tasdiqlangan ✓';
+      document.getElementById('profileFaceStatus').className = 'text-emerald-400 font-semibold';
+
+      switchTab('home');
+      showToast('Xush kelibsiz! Profil muvaffaqiyatli faollashtirildi.');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['home', 'catalog', 'limit', 'profile'];
+      tabs.forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById('nav-' + t);
+        if (t === tabName) {
+          navBtn.className = 'py-1.5 rounded-xl text-amber-300 font-bold text-xs flex flex-col items-center gap-0.5 bg-amber-500/10';
+        } else {
+          navBtn.className = 'py-1.5 rounded-xl text-zinc-400 font-medium text-xs flex flex-col items-center gap-0.5';
+        }
+      });
+    }
+
+    function selectCatalogItem(itemName) {
+      if (appState.approvedLimit <= 0) {
+        showToast('Avval "' + itemName + '" uchun limit oling.');
+        switchTab('limit');
+        return;
+      }
+      showToast(itemName + ' tanlandi! Mavjud limit: ' + appState.approvedLimit.toLocaleString('uz-UZ') + ' so‘m');
+    }
+
+    function formatCardNumber(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 16);
+      input.value = digits.replace(/(\d{4})(?=\d)/g, '$1 ');
+    }
+
+    function formatExpiry(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 4);
+      if (digits.length >= 3) {
+        input.value = digits.slice(0, 2) + '/' + digits.slice(2);
+      } else {
+        input.value = digits;
+      }
+    }
+
+    function startLimitVerification() {
+      const cardDigits = document.getElementById('cardNumberInput').value.replace(/\D/g, '');
+      const expiry = document.getElementById('cardExpiryInput').value.trim();
+      const err = document.getElementById('limitError');
+
+      if (cardDigits.length < 16 || expiry.length < 5) {
+        err.textContent = '16 xonali karta raqami va amal qilish muddatini (OO/YY) kiriting.';
+        err.classList.remove('hidden');
+        return;
+      }
+      err.classList.add('hidden');
+
+      document.getElementById('limitFormCard').classList.add('hidden');
+      document.getElementById('limitApprovedCard').classList.add('hidden');
+      document.getElementById('limitProcessingCard').classList.remove('hidden');
+
+      let remaining = 60;
+      const total = 60;
+      const timerText = document.getElementById('limitTimerText');
+      const secCount = document.getElementById('limitSecondsCount');
+      const bar = document.getElementById('limitProgressBar');
+      const stepLabel = document.getElementById('limitStepLabel');
+
+      timerText.textContent = remaining + 's';
+      secCount.textContent = remaining;
+      bar.style.width = '0%';
+
+      clearInterval(appState.limitInterval);
+      appState.limitInterval = setInterval(() => {
+        remaining--;
+        const elapsed = total - remaining;
+        const pct = Math.min(100, Math.round((elapsed / total) * 100));
+
+        timerText.textContent = Math.max(0, remaining) + 's';
+        secCount.textContent = Math.max(0, remaining);
+        bar.style.width = pct + '%';
+
+        if (remaining > 40) {
+          stepLabel.textContent = 'Karta ma’lumotlari va aylanma tekshirilmoqda...';
+        } else if (remaining > 20) {
+          stepLabel.textContent = 'Shaxsiy ma’lumotlar bo‘yicha skoring balli hisoblanmoqda...';
+        } else if (remaining > 0) {
+          stepLabel.textContent = 'Maksimal nasiya limiti shakllantirilmoqda...';
+        }
+
+        if (remaining <= 0) {
+          clearInterval(appState.limitInterval);
+          finishLimitApproval();
+        }
+      }, 1000);
+    }
+
+    function finishLimitApproval() {
+      appState.approvedLimit = 20000000;
+      document.getElementById('limitProcessingCard').classList.add('hidden');
+      document.getElementById('limitApprovedCard').classList.remove('hidden');
+
+      document.getElementById('homeLimitAmount').textContent = '20 000 000 so‘m';
+      document.getElementById('homeLimitStatus').textContent = 'Limit faollashtirildi • Xarid qilishga tayyor';
+      document.getElementById('homeLimitStatus').className = 'text-xs text-emerald-400 font-semibold mt-1';
+
+      launchFireworks();
+      showToast('20 000 000 so‘m limit tasdiqlandi!');
+    }
+
+    function resetLimitForm() {
+      clearInterval(appState.limitInterval);
+      document.getElementById('limitApprovedCard').classList.add('hidden');
+      document.getElementById('limitProcessingCard').classList.add('hidden');
+      document.getElementById('limitFormCard').classList.remove('hidden');
+    }
+
+    function launchFireworks() {
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove('hidden');
+
+      const colors = ['#facc15', '#f59e0b', '#fef08a', '#34d399', '#ffffff'];
+      const particles = [];
+
+      for (let burst = 0; burst < 4; burst++) {
+        const cx = canvas.width * (0.2 + Math.random() * 0.6);
+        const cy = canvas.height * (0.2 + Math.random() * 0.35);
+        for (let i = 0; i < 35; i++) {
+          const angle = (Math.PI * 2 * i) / 35;
+          const speed = 2 + Math.random() * 4.5;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2.5 + Math.random() * 2.5
+          });
+        }
+      }
+
+      let frame = 0;
+      function animate() {
+        frame++;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= 0.018;
+          if (p.alpha > 0) {
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        ctx.globalAlpha = 1;
+        if (frame < 75) {
+          requestAnimationFrame(animate);
+        } else {
+          canvas.classList.add('hidden');
+        }
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>
