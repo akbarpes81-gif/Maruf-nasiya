@@ -1,12 +1,17 @@
 {
-  "background_color": "#ffffff",
-  "dir": "ltr",
-  "display": "standalone",
   "name": "MARUF NASIYA",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "MARUF NASIYA",
-  "start_url": "/",
-  "theme_color": "#ffffff",
-  "description": "Muddatli tolov va nasiya"
+  "short_name": "Maruf Nasiya",
+  "description": "Muddatli tolov va nasiya",
+  "start_url": "/Maruf-nasiya/",
+  "scope": "/Maruf-nasiya/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "https://akbarpes81-gif.github.io/Maruf-nasiya/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
